@@ -1,55 +1,62 @@
 # Mini RAG 🔍
 
-A tiny Retrieval-Augmented Generation (RAG) system built from scratch in
-Python — no LangChain, just embeddings, similarity search, and an LLM API.
+A tiny Retrieval-Augmented Generation (RAG) system built from scratch in Python — no LangChain, just embeddings, a ChromaDB vector database, and an LLM API.
 
-Built by Anjan Halder while learning AI engineering in Bengali — project 6
-of his journey, and his first RAG system.
+Built by Anjan Halder while learning AI engineering in Bengali — project 6 of his journey, and his first RAG system.
 
 ## How it works
 
-1. **Embed** — each document is turned into 384 numbers with
-   `sentence-transformers` (`all-MiniLM-L6-v2`), so similar meanings sit
-   close together.
-2. **Retrieve** — the question is embedded the same way, and the document
-   with the highest cosine similarity is picked.
-3. **Generate** — that document is placed into a prompt as context, and an
-   LLM (Groq, `openai/gpt-oss-120b`) answers using only that context. If
-   the answer is not in the context, it must say "I don't know".
+1. **Embed** — each document is turned into 384 numbers with `sentence-transformers` (`all-MiniLM-L6-v2`), so similar meanings sit close together.
+2. **Store** — the documents and their embeddings are saved in ChromaDB, a vector database with persistent storage. Embeddings are saved in `./chroma_db` and survive restarts.
+3. **Retrieve** — the question is embedded the same way, and ChromaDB returns the closest document. ChromaDB reports a distance, where lower is closer.
+4. **Generate** — that document is placed into a prompt as context, and an LLM (Groq, `openai/gpt-oss-120b`) answers using only that context. If the answer is not in the context, it says "I don't know".
 
-## Run it
+```
+Question → Embed → ChromaDB vector database → Closest document → Prompt + context → LLM → Answer
+```
+
+## Tech stack
+
+- **Python**
+- **sentence-transformers** (`all-MiniLM-L6-v2`) — embeddings
+- **ChromaDB** — persistent vector database
+- **Groq** (`openai/gpt-oss-120b`) — LLM answer generation
+- **python-dotenv** — API key from `.env`
+
+## Setup
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # then put your free Groq API key in .env
+```
+
+Create a `.env` file with your Groq API key:
+
+```
+GROQ_API_KEY=your_key_here
+```
+
+## Run
+
+```bash
 python main.py
 ```
 
-Get a free key at https://console.groq.com — never commit your `.env`.
+The embeddings are stored in `./chroma_db`, so they persist between runs.
 
 Example output:
 
 ```
 Question: Where does Anjan want to work?
 Best document: Anjan wants to work at BRAC Bank AI Lab, which works on ML models, LLMs and RAG.
-Similarity: 0.619
+Distance: (lower is closer)
 
 --- LLM Answer ---
-BRAC Bank AI Lab
+Anjan wants to work at BRAC Bank AI Lab.
 ```
 
-## Concepts practiced
+## What I learned
 
-- Text embeddings with sentence-transformers
-- Cosine similarity retrieval
-- RAG prompt design with an "I don't know" fallback
-- LLM API calls with Groq
-- Keeping secrets in `.env`, out of Git
-
-## Honest note
-
-Retrieval only finds what the documents actually say. When the BRAC
-document did not mention that Anjan wants to work there, the system
-retrieved the wrong document — good documents make good RAG.
+- Embeddings turn meaning into numbers — similar meanings end up close together.
+- A vector database like ChromaDB stores embeddings and finds the closest documents for a query, with persistent storage that survives restarts.
+- RAG is just three steps: embed, retrieve, generate.
+- Grounding the LLM with retrieved context stops it from making things up.
