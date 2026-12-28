@@ -60,3 +60,7 @@ Anjan wants to work at BRAC Bank AI Lab.
 - A vector database like ChromaDB stores embeddings and finds the closest documents for a query, with persistent storage that survives restarts.
 - RAG is just three steps: embed, retrieve, generate.
 - Grounding the LLM with retrieved context stops it from making things up.
+
+## PDF RAG
+
+Put a PDF named `document.pdf` in the folder, then run `python pdf_rag.py`. It extracts text with `pypdf`, chunks it, stores embeddings in ChromaDB, and answers questions from the PDF.
