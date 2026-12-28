@@ -75,3 +75,8 @@ python -m uvicorn rag_api:app --port 8002
 ```
 
 Open http://127.0.0.1:8002/docs and use `POST /ask` with a question to get an answer from the PDF.
+
+
+## Live demo
+
+Streamlit app: `app.py` — Anjan's PDF Assistant (deploying on Streamlit Community Cloud; public URL to be added here).
