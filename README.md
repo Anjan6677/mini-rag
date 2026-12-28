@@ -64,3 +64,14 @@ Anjan wants to work at BRAC Bank AI Lab.
 ## PDF RAG
 
 Put a PDF named `document.pdf` in the folder, then run `python pdf_rag.py`. It extracts text with `pypdf`, chunks it, stores embeddings in ChromaDB, and answers questions from the PDF.
+
+
+## RAG API
+
+First run `python pdf_rag.py` to load a PDF into ChromaDB. Then start the FastAPI server:
+
+```bash
+python -m uvicorn rag_api:app --port 8002
+```
+
+Open http://127.0.0.1:8002/docs and use `POST /ask` with a question to get an answer from the PDF.
