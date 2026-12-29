@@ -103,3 +103,11 @@ OCR support uses Tesseract with Bengali + English (`ben+eng`) via `pytesseract` 
   python ocr_rag.py
   ```
   
+## Production Skills Practiced
+- Testing with pytest and GitHub Actions CI
+- Async Python, Pydantic validation, environment config
+- Retry with backoff, caching, streaming responses
+- Rate limiting, health checks, API key auth, CORS
+- File upload, background tasks, WebSocket
+- SQLAlchemy ORM, Redis concepts, JWT, password hashing
+- Docker Compose and system design basics
