@@ -81,3 +81,25 @@ Open http://127.0.0.1:8002/docs and use `POST /ask` with a question to get an an
 
 Streamlit app: `app.py` — Anjan's PDF Assistant (deploying on Streamlit Community Cloud; public URL to be added here).
 Live: https://anjan-pdf-assistant.streamlit.app
+
+
+## RAG Evaluation
+
+`eval_test.py` measures retrieval distance for a set of test questions against the `anjan_pdf` collection in ChromaDB. For each question, it prints the distance and the top retrieved chunk. A lower distance means the retrieved chunk is closer to the question — i.e. more faithful retrieval.
+
+```bash
+python eval_test.py
+```
+
+## OCR + RAG
+
+OCR support uses Tesseract with Bengali + English (`ben+eng`) via `pytesseract` and `pillow`.
+
+- `preprocess.py` — image preprocessing: converts `test.png` to grayscale, thresholds it to black-and-white, saves `test_clean.png`, and compares OCR output before and after preprocessing.
+- `ocr_rag.py` — OCR + RAG: extracts text from `test.png` with Tesseract (`ben+eng`), embeds it with `all-MiniLM-L6-v2`, stores it in the ChromaDB `ocr_docs` collection, and queries it to retrieve the answer chunk with its distance.
+
+   ```bash
+  python preprocess.py
+  python ocr_rag.py
+  ```
+  
